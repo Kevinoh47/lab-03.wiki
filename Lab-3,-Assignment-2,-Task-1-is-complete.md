@@ -1,0 +1,3 @@
+Lab 3, Assignment 2, Task 1 is complete, and the second test passes. I believe there is a bug in the first test though. I spent an hour trying to figure it out with no luck.
+
+On to Task 2...
