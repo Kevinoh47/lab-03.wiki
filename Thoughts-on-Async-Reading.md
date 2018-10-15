@@ -17,5 +17,7 @@ An implementation of Promise.all with chained "then" promises to manage the outp
 >  .then( function(msg) {console.log(msg););
 
 
+That's all for now.
+
 
 
