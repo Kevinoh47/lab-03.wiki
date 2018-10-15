@@ -6,6 +6,16 @@ The ES6 native implementation of Promises solves most of these problems. Promise
 
 ES6 Promises also come with useful methods such as _Promise.all_ and _Promise.race_. Both .all() and .race() take a single array of Promise instances. Promise.all() works as a gate: once all the promises return, the results are all available to be composed further. Promise.race() works as a latch: once any single one of the promises are returned, the others are abandoned and the fulfilled promise is available. 
 
+An implementation of Promise.all with chained "then" promises to manage the output might look like this (adapted from YDKJS Async and Performance, pg. 95):
+
+> var promise1 = request("http://some.url.1/"); // where request is a promise-aware utility function.
+> var promise2 = request("http://some.url.2/"); 
+> var promise3 = request("http://some.url.3/"); 
+
+> Promise.all([promise1, promise2, promise3])
+>  .then( function(msgs) { return request("http://someurl.4/?v=" + msgs.join(",")) })
+>  .then( function(msg) {console.log(msg););
+
 
 
 
